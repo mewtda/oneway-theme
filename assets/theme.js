@@ -986,14 +986,17 @@
         if (this.dataset.mode === 'card') this.classList.add('is-single');
         return;
       }
-      const current = siblings.find((item) => item.id === this.dataset.current);
-      const others = siblings.filter((item) => item.id !== this.dataset.current);
-      const ordered = [current, ...others];
+      /* Mantém a ordem original das cores (a atual não pula pro começo).
+         Se a atual ficar além do limite, ela entra no lugar da última visível. */
+      const ordered = siblings;
       const limit = Number(this.dataset.limit || 5);
+      const visible = ordered.slice(0, limit);
+      const currentIndex = ordered.findIndex((item) => item.id === this.dataset.current);
+      if (currentIndex >= limit) visible[limit - 1] = ordered[currentIndex];
       const list = this.querySelector('[data-swatch-list]');
 
       list.innerHTML = '';
-      ordered.slice(0, limit).forEach((item) => {
+      visible.forEach((item) => {
         const li = document.createElement('li');
         const isCurrent = item.id === this.dataset.current;
         const el = document.createElement(isCurrent ? 'span' : 'a');
