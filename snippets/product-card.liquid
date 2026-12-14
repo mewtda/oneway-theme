@@ -22,6 +22,10 @@
   if primary_index == 1 and images.size > 1
     assign primary_media = images[1]
     assign secondary_media = images[0]
+    assign editorial_first = images | slice: 1, 1
+    assign packshot = images | slice: 0, 1
+    assign other_images = images | slice: 2, images.size
+    assign images = editorial_first | concat: packshot | concat: other_images
   endif
   assign card_media = images
 
@@ -39,7 +43,7 @@
   assign use_gallery = false
   if settings.card_show_gallery and card_media.size > 1
     assign use_gallery = true
-    assign media_limit = 12
+    assign media_limit = card_media.size
   endif
 
   assign size_names = settings.card_size_option_names | downcase | split: ','

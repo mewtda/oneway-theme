@@ -218,7 +218,7 @@
         "type": "checkbox",
         "id": "card_show_gallery",
         "label": "Mostrar todas as fotos com navegação",
-        "default": false
+        "default": true
       },
       {
         "type": "text",
